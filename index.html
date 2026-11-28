@@ -64,6 +64,50 @@ nav a:hover,nav a.on{border-color:var(--y)}
  nav .soc{display:flex;margin-top:16px}
 }
 @media(min-width:861px){nav .soc{display:none}}
+/* ===== menú v2 (estilo carreras) ===== */
+header{border-bottom:0}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,0,0,.75) 25%,rgba(255,0,0,.75) 75%,transparent);pointer-events:none}
+#navl{position:relative;display:flex;align-items:center;gap:2px;padding:4px;margin:0;list-style:none;background:#121212;border:1px solid var(--bd);transform:skewX(-14deg)}
+#navl li{position:relative;z-index:1}
+#navl li.ind{position:absolute;z-index:0;left:4px;top:4px;bottom:4px;width:0;background:var(--y);opacity:0;transition:transform .4s cubic-bezier(.2,.8,.2,1),width .4s cubic-bezier(.2,.8,.2,1),opacity .25s;box-shadow:0 0 22px rgba(255,0,0,.45)}
+#navl a{display:flex;align-items:baseline;gap:6px;white-space:nowrap;padding:10px 15px;transform:skewX(14deg);font:700 16px/1 var(--hd);letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:#BDBDBD;border:0!important;transition:color .25s}
+#navl a::after{display:none!important}
+#navl a small{font:700 10px/1 var(--hd);letter-spacing:.06em;color:var(--y);transition:color .25s}
+#navl a:hover,#navl a.on{color:#fff}#navl a:hover small,#navl a.on small{color:rgba(255,255,255,.75)}
+#navl li.cta{margin-left:8px}
+#navl li.cta a{background:var(--y);color:#fff;padding:10px 16px;box-shadow:0 0 0 0 rgba(255,0,0,.6);animation:ctaPulse 2.6s infinite}
+#navl li.cta a small{color:rgba(255,255,255,.7)}
+#navl li.cta em{font:800 9px/1 var(--hd);font-style:normal;letter-spacing:.12em;background:#fff;color:#000;padding:3px 5px;align-self:center}
+#navl li.cta a:hover{background:#fff;color:#000}#navl li.cta a:hover small{color:#000}#navl li.cta a:hover em{background:var(--y);color:#fff}
+@keyframes ctaPulse{0%{box-shadow:0 0 0 0 rgba(255,0,0,.55)}70%{box-shadow:0 0 0 12px rgba(255,0,0,0)}100%{box-shadow:0 0 0 0 rgba(255,0,0,0)}}
+@media(max-width:1180px) and (min-width:861px){#navl a small{display:none}#navl a{padding:10px 11px;font-size:15px}}
+.burger{position:relative;transform:skewX(-10deg);border-color:#333}
+.burger span{transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.burger[aria-expanded=true]{background:var(--y);border-color:var(--y)}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:860px){
+ nav{display:block!important;position:absolute;left:0;right:0;top:100%;height:calc(100svh - 56px);overflow:auto;padding:22px clamp(18px,5vw,48px) 28px;
+  background:radial-gradient(120% 60% at 100% 0%,rgba(255,0,0,.18),transparent 60%),repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 16px),#070707;
+  border-bottom:0;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1),visibility .3s}
+ nav.open{opacity:1;visibility:visible;transform:none}
+ nav::before{content:"BOOST BANG";position:absolute;right:-30px;bottom:40px;font:italic 900 110px/.8 var(--hd);color:rgba(255,255,255,.035);transform:rotate(-90deg);transform-origin:right bottom;pointer-events:none;white-space:nowrap}
+ #navl{transform:none;background:none;border:0;padding:0;flex-direction:column;align-items:stretch;gap:0}
+ #navl li.ind{display:none}
+ #navl a{transform:none;font:italic 800 clamp(34px,10vw,46px)/1 var(--hd);letter-spacing:.02em;color:#F2F2F2;padding:14px 0;border-bottom:1px solid #1E1E1E!important;gap:14px;align-items:center}
+ #navl a small{font:700 13px/1 var(--hd);font-style:normal;min-width:22px}
+ #navl a.on{color:var(--y)}#navl a.on small{color:var(--y)}
+ #navl li.cta{margin:18px 0 0}
+ #navl li.cta a{transform:skewX(-10deg);padding:18px 18px;font-size:clamp(28px,8vw,38px);border:0!important;justify-content:flex-start}
+ #navl li.cta a>*{transform:skewX(10deg)}
+ nav.open #navl li{animation:navIn .5s cubic-bezier(.2,.8,.2,1) both}
+ nav.open #navl li:nth-child(2){animation-delay:.04s}nav.open #navl li:nth-child(3){animation-delay:.08s}nav.open #navl li:nth-child(4){animation-delay:.12s}
+ nav.open #navl li:nth-child(5){animation-delay:.16s}nav.open #navl li:nth-child(6){animation-delay:.2s}nav.open #navl li:nth-child(7){animation-delay:.26s}
+ nav .soc{margin-top:26px}nav .soc a{transform:skewX(-10deg)}
+}
+@keyframes navIn{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+
 /* hero */
 .hero{position:relative;min-height:calc(100svh - 64px);display:flex;align-items:flex-end;padding:0;background:var(--deep);overflow:hidden}
 .hero .bgp{position:absolute;inset:0}
@@ -645,7 +689,12 @@ const logoHTML=CONFIG.logo?`<img src="${esc(CONFIG.logo)}" alt="BoostBang logo">
 $("#logo-h").innerHTML=logoHTML;
 $("#logo-f").innerHTML=CONFIG.logoFull?`<img src="${esc(CONFIG.logoFull)}" alt="BoostBang logo">`:logoHTML;
 /* nav + social */
-$("#navl").innerHTML=CONFIG.nav.map(([l,h])=>`<li><a href="${h}">${l}</a></li>`).join("");
+$("#navl").innerHTML='<li class="ind" aria-hidden="true"></li>'+CONFIG.nav.map(([l,h],i)=>{const g=/gauges/.test(h);return`<li${g?' class="cta"':''}><a href="${h}"><small>${String(i+1).padStart(2,"0")}</small><span>${esc(l)}</span>${g?'<em>Nuevo</em>':''}</a></li>`}).join("");
+{const ul=$("#navl"),ind=ul.querySelector(".ind");
+ const go=a=>{if(!a||innerWidth<=860){ind.style.opacity=0;return}const li=a.parentElement;ind.style.width=li.offsetWidth+"px";ind.style.transform=`translateX(${li.offsetLeft-4}px)`;ind.style.opacity=1};
+ const back=()=>go(ul.querySelector("li:not(.cta) a.on"));
+ ul.querySelectorAll("li:not(.cta) a").forEach(a=>a.addEventListener("mouseenter",()=>go(a)));ul.addEventListener("mouseleave",back);
+ window.navInd=back;addEventListener("resize",back);setTimeout(back,300);}
 $("#fnav").innerHTML=CONFIG.nav.map(([l,h])=>`<li><a href="${h}">${l}</a></li>`).join("");
 const socials=[["Instagram","IG",CONFIG.instagram],["TikTok","TT",CONFIG.tiktok]];
 $$("[data-soc]").forEach(c=>socials.forEach(([n,s,u])=>{
@@ -656,7 +705,7 @@ $("#fsoc").innerHTML=socials.map(([n,,u])=>`<li><a href="${u?esc(u):'#community'
 $("#yr").textContent=new Date().getFullYear();
 /* mobile menu */
 const burger=$("#burger"),nav=$("#nav");
-const setMenu=o=>{nav.classList.toggle("open",o);burger.setAttribute("aria-expanded",o);burger.setAttribute("aria-label",o?"Cerrar menú":"Abrir menú")};
+const setMenu=o=>{nav.classList.toggle("open",o);document.body.style.overflow=o?"hidden":"";burger.setAttribute("aria-expanded",o);burger.setAttribute("aria-label",o?"Cerrar menú":"Abrir menú")};
 burger.onclick=()=>setMenu(!nav.classList.contains("open"));
 $$("#nav a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
 /* hero */
@@ -783,7 +832,7 @@ const TAB_OF={home:"home",intro:"home",gallery:"gallery",builds:"builds",merch:"
 function show(id){
   const t=TAB_OF[id]||"home";
   $$(".tab").forEach(x=>{x.hidden=x.dataset.tab!==t});
-  $$("#navl a").forEach(a=>{const on=a.getAttribute("href")==="#"+t;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  $$("#navl a").forEach(a=>{const on=a.getAttribute("href")==="#"+t;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});window.navInd&&navInd();
   const tg=id!==t?document.getElementById(id):null;
   if(tg)tg.scrollIntoView();else window.scrollTo({top:0,behavior:"instant"});
   if(t==="community")requestAnimationFrame(updC);
