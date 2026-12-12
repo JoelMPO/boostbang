@@ -353,6 +353,48 @@ footer{background:var(--deep);border-top:1px solid var(--bd);padding:64px 0 28px
 .dz::after{content:"";position:absolute;inset:0}
 #lbm .dpick{display:flex;flex-direction:column;align-items:center;gap:16px}
 #lbm .dpick img{max-height:70vh;width:auto;-webkit-user-drag:none;user-select:none;pointer-events:none}
+
+/* ===== Cartas holográficas ===== */
+.cp{position:relative;background:radial-gradient(80% 70% at 70% 40%,#2a1240 0%,#0b0710 60%,#060606 100%);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);overflow:hidden}
+.cp::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,#ff4fd8,#7a5cff,#33d6ff,#4dffb0,#fff36b,#ff8a3d,#ff4fd8);opacity:.07;filter:blur(60px);animation:cpspin 18s linear infinite;pointer-events:none}
+@keyframes cpspin{to{transform:rotate(360deg)}}
+.cp .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,70px);align-items:center;padding-top:clamp(56px,8vw,100px);padding-bottom:clamp(56px,8vw,100px)}
+.cp .tagnew{display:inline-flex;font:800 13px/1 var(--hd);letter-spacing:.16em;text-transform:uppercase;padding:8px 12px;background:var(--y);color:#fff;transform:skewX(-12deg)}
+.cp .tagnew>*{transform:skewX(12deg)}
+.cp h2{font-size:clamp(46px,7vw,104px);line-height:.92;margin:18px 0 10px}
+.holo-tx{background:linear-gradient(100deg,#ff4fd8,#7a5cff,#33d6ff,#4dffb0,#fff36b,#ff8a3d,#ff4fd8);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:holotx 6s linear infinite}
+@keyframes holotx{to{background-position:200% 0}}
+.cp .xmas{font:italic 800 clamp(20px,2.4vw,28px)/1.1 var(--hd);letter-spacing:.06em;text-transform:uppercase;color:#fff;text-shadow:0 0 18px rgba(255,60,80,.7)}
+.cp p.sub{color:#cfcfcf;max-width:46ch;margin:14px 0 26px;font-size:17px}
+.cp .facts2{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px;padding:0;list-style:none}
+.cp .facts2 li{border:1px solid #3a2a4a;background:rgba(255,255,255,.04);padding:8px 12px;font:700 14px/1 var(--hd);letter-spacing:.1em;text-transform:uppercase;color:#e9e0f5}
+.cp .vid{position:relative;justify-self:center;width:min(100%,360px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08),0 0 60px rgba(122,92,255,.25)}
+.cp .vid video{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.cp .wrap{grid-template-columns:1fr}}
+#cartas{background:radial-gradient(70% 40% at 50% 0%,#24103a 0%,var(--deep) 70%);border-top:1px solid var(--bd)}
+#cartas .grp{margin-top:clamp(36px,5vw,64px)}
+#cartas .grp h3{display:flex;align-items:center;gap:14px;font:italic 800 clamp(30px,4vw,48px)/1 var(--hd);text-transform:uppercase;margin:0 0 22px}
+#cartas .grp h3 small{font:700 14px/1 var(--hd);letter-spacing:.14em;color:var(--mu);font-style:normal}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:clamp(18px,2.4vw,30px);perspective:1400px}
+.hcard{--mx:50%;--my:50%;--rx:0deg;--ry:0deg;--o:0;position:relative;display:block;width:100%;aspect-ratio:63/88;border:0;padding:0;background:none;cursor:pointer;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.hcard .in{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .15s ease-out}
+.hcard.flip .in{transform:rotateX(var(--rx)) rotateY(calc(var(--ry) + 180deg));transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.hcard .fc{position:absolute;inset:0;border-radius:4.5%/3.2%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
+.hcard .bk{transform:rotateY(180deg)}
+.hcard img{width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.hcard .fc::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:color-dodge;opacity:calc(.3 + var(--o)*.3);
+ background:repeating-linear-gradient(115deg,#ff4fd8 0%,#7a5cff 7%,#33d6ff 14%,#4dffb0 21%,#fff36b 28%,#ff8a3d 35%,#ff4fd8 42%);background-size:300% 300%;background-position:var(--mx) var(--my);animation:holoidle 7s ease-in-out infinite alternate}
+.hcard .fc::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:overlay;opacity:calc(.3 + var(--o)*.5);
+ background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.9) 0%,rgba(255,255,255,.25) 22%,transparent 55%),repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 2px,transparent 2px 6px)}
+.hcard.live .fc::before{animation:none}
+@keyframes holoidle{0%{background-position:0% 30%}100%{background-position:100% 70%}}
+.hcard:hover{transform:translateY(-6px) scale(1.02);z-index:2}
+.hcard:focus-visible{outline:2px solid var(--y);outline-offset:6px}
+.hcap{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font:700 15px/1.1 var(--hd);letter-spacing:.06em;text-transform:uppercase}
+.hcap small{color:var(--mu);font-size:12px;letter-spacing:.12em;white-space:nowrap}
+.hnote{color:var(--mu);font-size:14px;margin:6px 0 0}
+@media(max-width:520px){.hgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.hcap{flex-direction:column;gap:4px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){.hcard .fc::before,.holo-tx,.cp::before{animation:none}.hcard .in{transition:none}}
 </style>
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
@@ -438,6 +480,17 @@ if(document.readyState==='complete')done();else addEventListener('load',done);se
  <div class="scroll" aria-hidden="true"></div>
 </section>
 
+<section id="cards-promo" class="cp"><div class="wrap">
+ <div class="cp-copy">
+  <span class="tagnew"><span>Nuevo lanzamiento</span></span>
+  <h2><span class="holo-tx">Cartas<br>holográficas</span></h2>
+  <div class="xmas">Christmas Limited Edition · Serie 01</div>
+  <p class="sub">20 cartas coleccionables con acabado holográfico: autos de la comunidad y las piezas que los hacen volar. Edición limitada.</p>
+  <ul class="facts2"><li>20 diseños</li><li>Autos + piezas</li><li>Doble cara</li><li>Holográficas</li></ul>
+  <div class="ctas"><a class="btn" href="#cartas">Ver las cartas</a></div>
+ </div>
+ <div class="vid"><video id="cp-v" src="assets/video/cartas-holograficas.mp4" poster="assets/video/cartas-holograficas.webp" autoplay muted loop playsinline preload="metadata" aria-label="Video promocional de las cartas holográficas Boost Bang, Christmas Limited Edition"></video></div>
+</div></section>
 <section id="intro"><div class="wrap">
  <div class="intro-top"><h2 data-t="introTitle">Más que máquinas. Una forma de vida.</h2>
  <p data-t="introText">BoostBang nace de nuestra pasión por los autos y todo lo que pasa a su alrededor. Desde proyectos armados pieza por pieza hasta encuentros, fotografía y nuevas amistades, celebramos la cultura que nos mueve.</p></div>
@@ -461,6 +514,12 @@ if(document.readyState==='complete')done();else addEventListener('load',done);se
 </div></section>
 </div>
 
+<section id="cartas" class="tab" data-tab="cartas" hidden><div class="wrap">
+ <p class="eyebrow">Christmas Limited Edition · Serie 01</p><h2><span class="holo-tx">Cartas holográficas</span></h2>
+ <p class="hnote">Mueve el mouse o el dedo sobre una carta para ver el brillo. Tócala para darle la vuelta.</p>
+ <div class="grp"><h3>Piezas <small id="cn-p"></small></h3><div class="hgrid" id="hg-p"></div></div>
+ <div class="grp"><h3>Autos <small id="cn-a"></small></h3><div class="hgrid" id="hg-a"></div></div>
+</div></section>
 <section id="gallery" class="tab" data-tab="gallery" hidden><div class="wrap">
  <a class="back" href="#home">Inicio</a>
  <h2 data-t="galleryTitle">Car Shots.</h2>
@@ -691,6 +750,7 @@ const logoHTML=CONFIG.logo?`<img src="${esc(CONFIG.logo)}" alt="BoostBang logo">
 $("#logo-h").innerHTML=logoHTML;
 $("#logo-f").innerHTML=CONFIG.logoFull?`<img src="${esc(CONFIG.logoFull)}" alt="BoostBang logo">`:logoHTML;
 /* nav + social */
+if(!CONFIG.nav.some(n=>n[1]==="#cartas")){const gi=CONFIG.nav.findIndex(n=>/gauges/.test(n[1]));CONFIG.nav.splice(gi<0?CONFIG.nav.length:gi,0,["Cartas","#cartas"])}
 $("#navl").innerHTML='<li class="ind" aria-hidden="true"></li>'+CONFIG.nav.map(([l,h],i)=>{const g=/gauges/.test(h);return`<li${g?' class="cta"':''}><a href="${h}"><small>${String(i+1).padStart(2,"0")}</small><span>${esc(l)}</span>${g?'<em>Nuevo</em>':''}</a></li>`}).join("");
 {const ul=$("#navl"),ind=ul.querySelector(".ind");
  const go=a=>{if(!a||innerWidth<=860){ind.style.opacity=0;return}const li=a.parentElement;ind.style.width=li.offsetWidth+"px";ind.style.transform=`translateX(${li.offsetLeft-4}px)`;ind.style.opacity=1};
@@ -829,8 +889,27 @@ const cstep=()=>{const f=crow.firstElementChild;return f?f.offsetWidth+10:300};
 cprev.onclick=()=>crow.scrollBy({left:-cstep()});cnext.onclick=()=>crow.scrollBy({left:cstep()});
 crow.addEventListener("scroll",()=>requestAnimationFrame(updC),{passive:true});window.addEventListener("resize",updC);
 
+/* cartas holográficas */
+const HC=[{"n": "Turbo", "r": "ÉPICA", "t": "pieza", "f": "assets/cards/f00.webp", "b": "assets/cards/b00.webp", "no": 1}, {"n": "Downpipe", "r": "RARA", "t": "pieza", "f": "assets/cards/f01.webp", "b": "assets/cards/b01.webp", "no": 2}, {"n": "Intake", "r": "NORMAL", "t": "pieza", "f": "assets/cards/f02.webp", "b": "assets/cards/b02.webp", "no": 3}, {"n": "Frenada", "r": "SECRETA", "t": "pieza", "f": "assets/cards/f03.webp", "b": "assets/cards/b03.webp", "no": 4}, {"n": "Escape", "r": "NORMAL", "t": "pieza", "f": "assets/cards/f04.webp", "b": "assets/cards/b04.webp", "no": 5}, {"n": "Intercooler", "r": "RARA", "t": "pieza", "f": "assets/cards/f05.webp", "b": "assets/cards/b05.webp", "no": 6}, {"n": "El Padrino", "r": "ÉPICA", "t": "auto", "f": "assets/cards/f06.webp", "b": "assets/cards/b06.webp", "no": 7}, {"n": "BMW E36", "r": "ÉPICA", "t": "auto", "f": "assets/cards/f07.webp", "b": "assets/cards/b07.webp", "no": 8}, {"n": "Nissan 350Z", "r": "ÉPICA", "t": "auto", "f": "assets/cards/f08.webp", "b": "assets/cards/b08.webp", "no": 9}, {"n": "Punisher", "r": "ÉPICA", "t": "auto", "f": "assets/cards/f09.webp", "b": "assets/cards/b09.webp", "no": 10}, {"n": "La Funeraria", "r": "RARA", "t": "auto", "f": "assets/cards/f10.webp", "b": "assets/cards/b10.webp", "no": 11}, {"n": "Los Yectos Rare Edition", "r": "ÉPICA · RARA", "t": "auto", "f": "assets/cards/f11.webp", "b": "assets/cards/b11.webp", "no": 12}, {"n": "CRX del Sol", "r": "RARA", "t": "auto", "f": "assets/cards/f12.webp", "b": "assets/cards/b12.webp", "no": 13}, {"n": "MR2 SW20", "r": "ÉPICA", "t": "auto", "f": "assets/cards/f13.webp", "b": "assets/cards/b13.webp", "no": 14}, {"n": "Focus RS", "r": "ÉPICA", "t": "auto", "f": "assets/cards/f14.webp", "b": "assets/cards/b14.webp", "no": 15}, {"n": "Focus ST", "r": "ÉPICA", "t": "auto", "f": "assets/cards/f15.webp", "b": "assets/cards/b15.webp", "no": 16}, {"n": "Mazda BT-50", "r": "ÉPICA", "t": "auto", "f": "assets/cards/f16.webp", "b": "assets/cards/b16.webp", "no": 17}, {"n": "Celica T200", "r": "RARA · ICÓNICA", "t": "auto", "f": "assets/cards/f17.webp", "b": "assets/cards/b17.webp", "no": 18}, {"n": "AE86 Levin", "r": "ÉPICA", "t": "auto", "f": "assets/cards/f18.webp", "b": "assets/cards/b18.webp", "no": 19}, {"n": "Mini JCW", "r": "ÉPICA", "t": "auto", "f": "assets/cards/f19.webp", "b": "assets/cards/b19.webp", "no": 20}];
+(function(){
+ const card=c=>`<div class="hitem"><button type="button" class="hcard" aria-label="Carta ${esc(c.n)}, toca para voltear"><span class="in"><span class="fc fr"><img src="${c.f}" alt="Carta ${esc(c.n)}, frente" loading="lazy" draggable="false"></span><span class="fc bk"><img src="${c.b}" alt="Carta ${esc(c.n)}, reverso" loading="lazy" draggable="false"></span></span></button><div class="hcap"><span>${esc(c.n)}</span><small>${esc(c.r)} · Nº ${String(c.no).padStart(3,"0")}</small></div></div>`;
+ const P=HC.filter(c=>c.t==="pieza"),A=HC.filter(c=>c.t==="auto");
+ $("#hg-p").innerHTML=P.map(card).join("");$("#hg-a").innerHTML=A.map(card).join("");
+ $("#cn-p").textContent=P.length+" cartas";$("#cn-a").textContent=A.length+" cartas";
+ $$(".hcard").forEach(el=>{
+  const set=(x,y)=>{const r=el.getBoundingClientRect(),px=(x-r.left)/r.width,py=(y-r.top)/r.height;
+   el.style.setProperty("--mx",(px*100).toFixed(1)+"%");el.style.setProperty("--my",(py*100).toFixed(1)+"%");
+   el.style.setProperty("--ry",((px-.5)*24).toFixed(1)+"deg");el.style.setProperty("--rx",((.5-py)*20).toFixed(1)+"deg");el.style.setProperty("--o",1);el.classList.add("live")};
+  const reset=()=>{el.style.setProperty("--rx","0deg");el.style.setProperty("--ry","0deg");el.style.setProperty("--o",0);el.classList.remove("live")};
+  el.addEventListener("pointermove",e=>set(e.clientX,e.clientY));
+  el.addEventListener("pointerleave",reset);
+  el.addEventListener("click",()=>el.classList.toggle("flip"));
+ });
+ const v=document.getElementById("cp-v");
+ if(v&&"IntersectionObserver" in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.2}).observe(v);
+})();
 /* pestañas: cada opción del menú muestra solo su sección */
-const TAB_OF={home:"home",intro:"home",gallery:"gallery",builds:"builds",merch:"merch",camisetas:"merch","wa-setup":"merch",community:"community"};
+const TAB_OF={home:"home",intro:"home","cards-promo":"home",cartas:"cartas",gallery:"gallery",builds:"builds",merch:"merch",camisetas:"merch","wa-setup":"merch",community:"community"};
 function show(id){
   const t=TAB_OF[id]||"home";
   $$(".tab").forEach(x=>{x.hidden=x.dataset.tab!==t});
