@@ -382,10 +382,10 @@ footer{background:var(--deep);border-top:1px solid var(--bd);padding:64px 0 28px
 .hcard .fc{position:absolute;inset:0;border-radius:4.5%/3.2%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
 .hcard .bk{transform:rotateY(180deg)}
 .hcard img{width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
-.hcard .fc::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:color-dodge;opacity:calc(.3 + var(--o)*.3);
+.hcard .fc::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:color-dodge;opacity:calc(.08 + var(--o)*.22);
  background:repeating-linear-gradient(115deg,#ff4fd8 0%,#7a5cff 7%,#33d6ff 14%,#4dffb0 21%,#fff36b 28%,#ff8a3d 35%,#ff4fd8 42%);background-size:300% 300%;background-position:var(--mx) var(--my);animation:holoidle 7s ease-in-out infinite alternate}
-.hcard .fc::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:overlay;opacity:calc(.3 + var(--o)*.5);
- background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.9) 0%,rgba(255,255,255,.25) 22%,transparent 55%),repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 2px,transparent 2px 6px)}
+.hcard .fc::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:overlay;opacity:calc(.1 + var(--o)*.35);
+ background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.9) 0%,rgba(255,255,255,.25) 22%,transparent 55%),repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 2px,transparent 2px 6px)}
 .hcard.live .fc::before{animation:none}
 @keyframes holoidle{0%{background-position:0% 30%}100%{background-position:100% 70%}}
 .hcard:hover{transform:translateY(-6px) scale(1.02);z-index:2}
