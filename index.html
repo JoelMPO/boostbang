@@ -502,10 +502,10 @@ if(document.readyState==='complete')done();else addEventListener('load',done);se
  <p data-t="introText">BoostBang nace de nuestra pasión por los autos y todo lo que pasa a su alrededor. Desde proyectos armados pieza por pieza hasta encuentros, fotografía y nuevas amistades, celebramos la cultura que nos mueve.</p></div>
  <div class="themes" id="themes"></div>
  <div class="qa" id="qa">
-  <a href="#gallery" class="qa-c" data-tilt><span class="qa-n">01</span><b>Galería</b><small>Car shots de eventos, drift y proyectos</small><i aria-hidden="true">→</i></a>
-  <a href="#builds" class="qa-c" data-tilt><span class="qa-n">02</span><b>Proyectos</b><small>Los autos y sus historias</small><i aria-hidden="true">→</i></a>
-  <a href="#merch" class="qa-c" data-tilt><span class="qa-n">03</span><b>Merch</b><small>Camisetas, diseños y llaveros</small><i aria-hidden="true">→</i></a>
-  <a href="gauges.html" class="qa-c hot" data-tilt><span class="qa-n">04</span><b>BB Gauges</b><small>El gauge digital de BoostBang</small><i aria-hidden="true">→</i></a>
+  <a href="#gallery" class="qa-c" data-tilt><b>Galería</b><small>Car shots de eventos, drift y proyectos</small><i aria-hidden="true">→</i></a>
+  <a href="#builds" class="qa-c" data-tilt><b>Proyectos</b><small>Los autos y sus historias</small><i aria-hidden="true">→</i></a>
+  <a href="#merch" class="qa-c" data-tilt><b>Merch</b><small>Camisetas, diseños y llaveros</small><i aria-hidden="true">→</i></a>
+  <a href="gauges.html" class="qa-c hot" data-tilt><b>BB Gauges</b><small>El gauge digital de BoostBang</small><i aria-hidden="true">→</i></a>
  </div>
 </div></section>
 <section id="bbg-teaser" class="bbg-t"><div class="wrap bbg-in">
@@ -757,7 +757,7 @@ $("#logo-h").innerHTML=logoHTML;
 $("#logo-f").innerHTML=CONFIG.logoFull?`<img src="${esc(CONFIG.logoFull)}" alt="BoostBang logo">`:logoHTML;
 /* nav + social */
 if(!CONFIG.nav.some(n=>n[1]==="#cartas")){const gi=CONFIG.nav.findIndex(n=>/gauges/.test(n[1]));CONFIG.nav.splice(gi<0?CONFIG.nav.length:gi,0,["Cartas","#cartas"])}
-$("#navl").innerHTML='<li class="ind" aria-hidden="true"></li>'+CONFIG.nav.map(([l,h],i)=>{const g=/gauges/.test(h);return`<li${g?' class="cta"':''}><a href="${h}"><small>${String(i+1).padStart(2,"0")}</small><span>${esc(l)}</span>${g?'<em>Nuevo</em>':''}</a></li>`}).join("");
+$("#navl").innerHTML='<li class="ind" aria-hidden="true"></li>'+CONFIG.nav.map(([l,h],i)=>{const g=/gauges/.test(h);return`<li${g?' class="cta"':''}><a href="${h}"><span>${esc(l)}</span>${g?'<em>Nuevo</em>':''}</a></li>`}).join("");
 {const ul=$("#navl"),ind=ul.querySelector(".ind");
  const go=a=>{if(!a||innerWidth<=860){ind.style.opacity=0;return}const li=a.parentElement;ind.style.width=li.offsetWidth+"px";ind.style.transform=`translateX(${li.offsetLeft-4}px)`;ind.style.opacity=1};
  const back=()=>go(ul.querySelector("li:not(.cta) a.on"));
