@@ -355,22 +355,26 @@ footer{background:var(--deep);border-top:1px solid var(--bd);padding:64px 0 28px
 #lbm .dpick img{max-height:70vh;width:auto;-webkit-user-drag:none;user-select:none;pointer-events:none}
 
 /* ===== Cartas holográficas ===== */
-.cp{position:relative;background:radial-gradient(80% 70% at 70% 40%,#2a1240 0%,#0b0710 60%,#060606 100%);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);overflow:hidden}
+.cp{position:relative;padding:clamp(40px,5vw,64px) 0;background:radial-gradient(60% 85% at 74% 50%,#1d0f27 0%,#130a1a 45%,#09070c 100%);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);overflow:hidden}
 .cp::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,#ff4fd8,#7a5cff,#33d6ff,#4dffb0,#fff36b,#ff8a3d,#ff4fd8);opacity:.07;filter:blur(60px);animation:cpspin 18s linear infinite;pointer-events:none}
 @keyframes cpspin{to{transform:rotate(360deg)}}
-.cp .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,70px);align-items:center;padding-top:clamp(56px,8vw,100px);padding-bottom:clamp(56px,8vw,100px)}
+.cp .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,70px);align-items:center;}
 .cp .tagnew{display:inline-flex;font:800 13px/1 var(--hd);letter-spacing:.16em;text-transform:uppercase;padding:8px 12px;background:var(--y);color:#fff;transform:skewX(-12deg)}
 .cp .tagnew>*{transform:skewX(12deg)}
-.cp h2{font-size:clamp(46px,7vw,104px);line-height:.92;margin:18px 0 10px}
+.cp h2{font-size:clamp(46px,6.2vw,96px);line-height:.92;margin:18px 0 10px}
 .holo-tx{background:linear-gradient(100deg,#ff4fd8,#7a5cff,#33d6ff,#4dffb0,#fff36b,#ff8a3d,#ff4fd8);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:holotx 6s linear infinite}
 @keyframes holotx{to{background-position:200% 0}}
 .cp .xmas{font:italic 800 clamp(20px,2.4vw,28px)/1.1 var(--hd);letter-spacing:.06em;text-transform:uppercase;color:#fff;text-shadow:0 0 18px rgba(255,60,80,.7)}
 .cp p.sub{color:#cfcfcf;max-width:46ch;margin:14px 0 26px;font-size:17px}
 .cp .facts2{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px;padding:0;list-style:none}
 .cp .facts2 li{border:1px solid #3a2a4a;background:rgba(255,255,255,.04);padding:8px 12px;font:700 14px/1 var(--hd);letter-spacing:.1em;text-transform:uppercase;color:#e9e0f5}
-.cp .vid{position:relative;justify-self:center;width:min(100%,360px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08),0 0 60px rgba(122,92,255,.25)}
-.cp .vid video{width:100%;height:100%;object-fit:cover}
-@media(max-width:860px){.cp .wrap{grid-template-columns:1fr}}
+.cp .vid{position:relative;isolation:isolate;justify-self:center;width:min(100%,470px,56vh);aspect-ratio:2/3;animation:cpfloat 7s ease-in-out infinite}
+.cp .vid::before{content:"";position:absolute;inset:-8% -28%;z-index:-1;background:radial-gradient(closest-side,rgba(110,70,200,.34),rgba(40,18,58,.85) 45%,rgba(26,13,36,.6) 70%,transparent 100%);filter:blur(30px);animation:cpglow 6s ease-in-out infinite alternate;pointer-events:none}
+.cp .vid video{display:block;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 8%,#000 90%,transparent 100%),linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 8%,#000 90%,transparent 100%),linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%);mask-composite:intersect}
+@keyframes cpfloat{50%{transform:translateY(-10px)}}
+@keyframes cpglow{from{opacity:.65;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
+@media(max-width:860px){.cp .wrap{grid-template-columns:minmax(0,1fr)}.cp .vid{width:min(100%,440px,60vh);margin-top:-8px}}
+@media(max-width:600px){.cp h2{font-size:clamp(38px,12.5vw,64px)}.cp .facts2 li{font-size:13px;padding:7px 10px}}
 #cartas{background:radial-gradient(70% 40% at 50% 0%,#24103a 0%,var(--deep) 70%);border-top:1px solid var(--bd)}
 #cartas .grp{margin-top:clamp(36px,5vw,64px)}
 #cartas .grp h3{display:flex;align-items:center;gap:14px;font:italic 800 clamp(30px,4vw,48px)/1 var(--hd);text-transform:uppercase;margin:0 0 22px}
@@ -394,7 +398,7 @@ footer{background:var(--deep);border-top:1px solid var(--bd);padding:64px 0 28px
 .hcap small{color:var(--mu);font-size:12px;letter-spacing:.12em;white-space:nowrap}
 .hnote{color:var(--mu);font-size:14px;margin:6px 0 0}
 @media(max-width:520px){.hgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.hcap{flex-direction:column;gap:4px;font-size:13px}}
-@media (prefers-reduced-motion:reduce){.hcard .fc::before,.holo-tx,.cp::before{animation:none}.hcard .in{transition:none}}
+@media (prefers-reduced-motion:reduce){.hcard .fc::before,.holo-tx,.cp::before,.cp .vid,.cp .vid::before{animation:none}.hcard .in{transition:none}}
 </style>
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
@@ -489,7 +493,7 @@ if(document.readyState==='complete')done();else addEventListener('load',done);se
   <ul class="facts2"><li>20 diseños</li><li>Autos + piezas</li><li>Doble cara</li><li>Holográficas</li></ul>
   <div class="ctas"><a class="btn" href="#cartas">Ver las cartas</a></div>
  </div>
- <div class="vid"><video id="cp-v" src="assets/video/cartas-holograficas.mp4" poster="assets/video/cartas-holograficas.webp" autoplay muted loop playsinline preload="metadata" aria-label="Video promocional de las cartas holográficas Boost Bang, Christmas Limited Edition"></video></div>
+ <div class="vid"><video id="cp-v" src="assets/video/cartas-holograficas.mp4?v=2" poster="assets/video/cartas-holograficas.webp?v=2" autoplay muted loop playsinline preload="metadata" aria-label="Video promocional de las cartas holográficas Boost Bang, Christmas Limited Edition"></video></div>
 </div></section>
 <section id="intro"><div class="wrap">
  <div class="intro-top"><h2 data-t="introTitle">Más que máquinas. Una forma de vida.</h2>

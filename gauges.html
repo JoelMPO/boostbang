@@ -123,8 +123,11 @@ header{position:sticky;top:0;z-index:50;background:rgba(6,6,6,.92);backdrop-filt
 .stp p{color:var(--mu);margin:0}
 /* videos */
 .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:36px}
-.vids figure{margin:0;border:1px solid var(--bd);background:#000}
-.vids video{width:100%;max-height:70vh;background:#000}
+.vids figure{margin:0;border:1px solid var(--bd);background:radial-gradient(90% 70% at 50% 40%,#1a1a1a,#080808);overflow:hidden;transition:border-color .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.vids figure:hover{border-color:#3a3a3a;transform:translateY(-3px)}
+.vids video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:transparent}
+.vids figure.vert{grid-row:span 2}
+.vids figure.vert video{aspect-ratio:auto;height:min(72vh,620px);width:auto;max-width:100%;margin:0 auto}
 .vids figcaption{padding:10px 14px;font:700 17px var(--hd);text-transform:uppercase;letter-spacing:.06em}
 /* faq */
 .faq{margin-top:30px;max-width:860px}
@@ -457,7 +460,7 @@ $("#models").innerHTML=G.models.map((m,mi)=>`<article class="show ${mi%2?'rev':'
  $("#reads").innerHTML=G.reads.map(([a,b,s])=>`<div class="rd reveal"><b>${esc(a)}</b><span>${esc(b)}</span><br><em class="${s?'':'no'}">${s?'ESTÁNDAR OBD-II':'SEGÚN EL CARRO'}</em></div>`).join("");
  $("#steps").innerHTML=G.steps.map(([a,b])=>`<div class="stp reveal"><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join("");
  if(G.videos&&G.videos.length){$("#videos").hidden=false;$("#vids").innerHTML=G.videos.map(v=>`<figure class="reveal"><video controls playsinline preload="metadata" ${v.poster?`poster="${esc(v.poster)}"`:''} src="${esc(v.url)}"></video>${v.title?`<figcaption>${esc(v.title)}</figcaption>`:''}</figure>`).join("")}
- $("#faqs").innerHTML=G.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+ $("#faqs").innerHTML=G.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");$$("#vids video").forEach(v=>{const f=()=>{if(v.videoHeight>v.videoWidth)v.parentElement.classList.add("vert")};v.readyState>0?f():v.addEventListener("loadedmetadata",f,{once:true})});
 
  /* aparecer al hacer scroll */
  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
