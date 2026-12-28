@@ -51,8 +51,14 @@ input,select,textarea{transition:border-color .2s,box-shadow .2s,background .2s}
 input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(225,6,0,.22)}
 input:not(:placeholder-shown):valid{border-color:#3a3a3a}
 /* aparición al hacer scroll */
-.fx-r{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
-.fx-r.fx-in{opacity:1;transform:none}
+.fx-r{opacity:0;transform:translateY(28px);filter:blur(6px);transition:opacity .8s var(--ease),transform .8s var(--ease),filter .8s var(--ease);transition-delay:var(--d,0s)}
+.fx-r.fx-in{opacity:1;transform:none;filter:none}
+/* imágenes diferidas: fundido al cargar */
+img.fx-im{transition:opacity .6s var(--ease),transform .7s var(--ease),filter .5s}
+img.fx-wait{opacity:0}
+/* portada: acercamiento lento tipo cine */
+#hero-bg img{animation:fxkb 18s ease-out both}
+@keyframes fxkb{from{transform:scale(1.12)}to{transform:scale(1)}}
 /* título de portada palabra por palabra */
 .fx-w{display:inline-block;opacity:0;transform:translateY(.4em) skewY(4deg);animation:fxw .9s var(--ease) forwards;animation-delay:var(--d,0s)}
 @keyframes fxw{to{opacity:1;transform:none}}
@@ -77,7 +83,9 @@ input:not(:placeholder-shown):valid{border-color:#3a3a3a}
 /* foco visible más claro */
 :focus-visible{outline:3px solid var(--y,#E10600)!important;outline-offset:3px;border-radius:2px}
 @media(prefers-reduced-motion:reduce){
- .fx-r,.fx-w{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+ .fx-r,.fx-w{opacity:1!important;transform:none!important;filter:none!important;animation:none!important;transition:none!important}
+ #hero-bg img{animation:none}
+ img.fx-wait{opacity:1}
  .btn::before,#fx-wa::before{display:none}
  *{scroll-behavior:auto!important}
 }
