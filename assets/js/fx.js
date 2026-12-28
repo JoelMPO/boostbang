@@ -21,7 +21,7 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn');if(
   d.className='fx-rip';d.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.append(d);setTimeout(()=>d.remove(),650)});
 
 /* aparición al hacer scroll (también para lo que se dibuja después) */
-const SEL='.theme,.cell,.prod,.build,.rv,.dz,.custom,.kc,.facts li,.cg,section h2,.sub,.intro-top p,.model,.rd,.stp,.faq details,.links a,.shirts-head,form,.ok,.vids figure';
+const SEL='.theme,.cell,.prod,.build,.rv,.dz,.custom,.kc,.facts li,.cg,section h2,.sub,.intro-top p,.model,.rd,.stp,.faq details,.links a,.shirts-head,form,.ok,.vids figure,.cp-copy>*,.cp .vid';
 const io=RM?null:new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('fx-in');io.unobserve(x.target)}}),{threshold:.08,rootMargin:'0px 0px -40px 0px'});
 function arm(root=document){if(RM)return;
   const groups=new Map();
@@ -64,5 +64,8 @@ function init(){floats();arrows();arm();onScroll();tilt();
   mo.observe(document.body,{childList:true,subtree:true});
   $$('.tab').forEach(t=>tabObs.observe(t,{attributes:true,attributeFilter:['hidden']}));
   setTimeout(heroWords,60)}
+/* imágenes: aparecen suave al terminar de cargar */
+function imgFade(root=document){if(RM)return;$$('img[loading=lazy]:not(.fx-im)',root).forEach(im=>{im.classList.add('fx-im');if(im.complete&&im.naturalWidth)return;im.classList.add('fx-wait');const done=()=>im.classList.remove('fx-wait');im.addEventListener('load',done,{once:true});im.addEventListener('error',done,{once:true})})}
+imgFade();new MutationObserver(()=>imgFade()).observe(document.documentElement,{childList:true,subtree:true});
 if(document.readyState==='complete')init();else addEventListener('load',init);
 })();
